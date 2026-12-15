@@ -1,0 +1,9 @@
+{
+  "name": "Vocal Coach",
+  "short_name": "VocalCoach",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#172b46",
+  "description": "Entrenamiento vocal y afinación"
+}

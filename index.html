@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172b46">
+  <meta name="description" content="Vocal Coach: entrenamiento vocal, afinación y progreso.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Vocal Coach</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">♫</span><div><strong>VOCAL COACH</strong><small>Entrenamiento vocal inteligente</small></div></div>
+    <div class="top-actions">
+      <span id="cloudStatus" class="status-pill">● Local</span>
+      <button id="langBtn" class="button button-quiet" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div><p class="eyebrow" data-i18n="eyebrow">TU ENTRENAMIENTO COMIENZA AQUÍ</p>
+        <h1 data-i18n="heroTitle">Conoce tu voz.<br>Encuentra tu afinación.</h1>
+        <p class="hero-copy" data-i18n="heroCopy">Entrena paso a paso para cantar con seguridad y expresividad.</p>
+      </div>
+      <div class="hero-note">♪</div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="tuner" data-i18n="tabTuner">Afinador</button>
+      <button class="tab" data-tab="diagnosis" data-i18n="tabDiagnosis">Mi voz</button>
+      <button class="tab" data-tab="training" data-i18n="tabTraining">Entrenamiento</button>
+      <button class="tab" data-tab="progress" data-i18n="tabProgress">Progreso</button>
+    </nav>
+
+    <section id="panel-tuner" class="panel active">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="liveAnalysis">ANÁLISIS EN VIVO</p><h2 data-i18n="tunerTitle">Afinador vocal</h2></div><span id="micState" class="status-pill">● <span data-i18n="micOff">Micrófono apagado</span></span></div>
+      <div class="tuner-card">
+        <div class="note-wrap">
+          <span id="noteName" class="note-name">—</span>
+          <span id="noteOctave" class="note-octave"></span>
+          <span id="noteLabel" class="muted" data-i18n="singToBegin">Canta una nota para comenzar</span>
+        </div>
+        <div class="meter">
+          <div class="meter-labels"><span data-i18n="flat">Bajo</span><span data-i18n="inTune">Afinado</span><span data-i18n="sharp">Alto</span></div>
+          <div class="meter-track"><div class="meter-center"></div><div id="meterNeedle" class="meter-needle"></div></div>
+          <div class="cents-line"><strong id="centsValue">0 cents</strong><span id="tuneAdvice" data-i18n="waiting">Esperando señal</span></div>
+        </div>
+        <div class="metrics">
+          <div><span data-i18n="frequency">Frecuencia</span><strong id="frequencyValue">— Hz</strong></div>
+          <div><span data-i18n="stability">Estabilidad</span><strong id="stabilityValue">—</strong></div>
+          <div><span data-i18n="signal">Señal</span><strong id="signalValue">—</strong></div>
+        </div>
+        <div class="controls">
+          <button id="micBtn" class="button button-primary" type="button">🎙 <span data-i18n="startMic">Activar micrófono</span></button>
+          <button id="stopBtn" class="button button-outline" type="button" disabled data-i18n="stop">Detener</button>
+        </div>
+        <p class="hint" data-i18n="micHint">Usa audífonos si hay música de fondo. Canta cómodamente; no fuerces notas agudas o graves.</p>
+      </div>
+      <div class="two-cards">
+        <article class="mini-card"><span class="mini-icon">♫</span><div><h3 data-i18n="pitchTipTitle">Consejo de afinación</h3><p data-i18n="pitchTip">Primero escucha la nota objetivo; después intenta reproducirla suavemente.</p></div></article>
+        <article class="mini-card"><span class="mini-icon">◷</span><div><h3 data-i18n="practiceTipTitle">Sesiones cortas</h3><p data-i18n="practiceTip">Practica de 10 a 20 minutos y descansa si aparece tensión o ronquera.</p></div></article>
+      </div>
+    </section>
+
+    <section id="panel-diagnosis" class="panel">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="voiceProfile">PERFIL VOCAL</p><h2 data-i18n="diagnosisTitle">Conoce tu voz</h2></div></div>
+      <div class="card">
+        <p data-i18n="diagnosisIntro">Esta prueba registra las notas que produces cómodamente. No determina por sí sola si eres tenor, barítono o bajo: la clasificación requiere valorar tesitura, timbre y comodidad.</p>
+        <div class="diagnosis-grid">
+          <div><label data-i18n="lowestNote">Nota cómoda más grave</label><strong id="lowNote">—</strong></div>
+          <div><label data-i18n="highestNote">Nota cómoda más aguda</label><strong id="highNote">—</strong></div>
+          <div><label data-i18n="range">Extensión observada</label><strong id="rangeValue">—</strong></div>
+        </div>
+        <div class="controls">
+          <button id="startDiagnosis" class="button button-primary" data-i18n="startDiagnosis">Iniciar prueba de registro</button>
+          <button id="finishDiagnosis" class="button button-outline" disabled data-i18n="finishDiagnosis">Finalizar y guardar</button>
+        </div>
+        <p id="diagnosisMessage" class="hint" data-i18n="diagnosisHint">Con el micrófono activo, desliza suavemente tu voz desde una nota cómoda grave hasta una cómoda aguda. No llegues al límite ni fuerces la voz.</p>
+      </div>
+    </section>
+
+    <section id="panel-training" class="panel">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="dailyPractice">PRÁCTICA GUIADA</p><h2 data-i18n="trainingTitle">Entrenamiento</h2></div></div>
+      <div class="card exercise-card">
+        <div class="exercise-number">01</div><div><h3 data-i18n="exercise1">Respiración tranquila</h3><p data-i18n="exercise1desc">Inhala sin levantar los hombros y exhala suavemente con una “sss”. Repite 5 veces, sin aguantar el aire.</p><span class="duration">2–3 min</span></div>
+      </div>
+      <div class="card exercise-card">
+        <div class="exercise-number">02</div><div><h3 data-i18n="exercise2">Vibración de labios</h3><p data-i18n="exercise2desc">Haz un “brrr” suave en una altura cómoda. Evita empujar o apretar la garganta.</p><span class="duration">2 min</span></div>
+      </div>
+      <div class="card exercise-card">
+        <div class="exercise-number">03</div><div><h3 data-i18n="exercise3">Nota sostenida</h3><p data-i18n="exercise3desc">Elige una nota cómoda, mantenla suavemente de 3 a 5 segundos y observa el afinador.</p><span class="duration">3 min</span></div>
+      </div>
+      <div class="card exercise-card">
+        <div class="exercise-number">04</div><div><h3 data-i18n="exercise4">Escala de cinco notas</h3><p data-i18n="exercise4desc">Con una vocal “ma” o “nu”, practica cinco notas ascendentes y descendentes en una zona cómoda.</p><span class="duration">3–5 min</span></div>
+      </div>
+      <div class="notice" data-i18n="safetyNotice">Detén el ejercicio si sientes dolor, ardor, mareo o ronquera. La práctica no debe producir esfuerzo vocal.</div>
+    </section>
+
+    <section id="panel-progress" class="panel">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="yourHistory">TU HISTORIAL</p><h2 data-i18n="progressTitle">Progreso</h2></div><button id="refreshHistory" class="button button-outline button-small" data-i18n="refresh">Actualizar</button></div>
+      <div class="stats-grid">
+        <div class="stat-card"><span data-i18n="sessions">Sesiones</span><strong id="sessionCount">0</strong></div>
+        <div class="stat-card"><span data-i18n="bestStability">Mejor estabilidad</span><strong id="bestStability">—</strong></div>
+        <div class="stat-card"><span data-i18n="lastPractice">Última práctica</span><strong id="lastPractice">—</strong></div>
+      </div>
+      <div class="card"><h3 data-i18n="recentSessions">Sesiones recientes</h3><div id="historyList" class="history-list"><p class="muted" data-i18n="noSessions">Aún no hay sesiones guardadas.</p></div></div>
+      <div class="card cloud-card"><h3 data-i18n="cloudSetup">Conexión con la nube</h3><p data-i18n="cloudDescription">Conecta la URL de tu aplicación de Google Apps Script para sincronizar resultados en Google Sheets.</p><label for="apiUrl" data-i18n="appsScriptUrl">URL de Apps Script</label><input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"><div class="controls"><button id="saveConfig" class="button button-primary" data-i18n="saveConnect">Guardar y conectar</button><button id="testCloud" class="button button-outline" data-i18n="testConnection">Probar conexión</button></div><p id="cloudMessage" class="hint"></p></div>
+      <div class="card"><h3 data-i18n="recordingTitle">Grabaciones (opcional)</h3><p data-i18n="recordingDescription">Las grabaciones no se guardan automáticamente. Puedes iniciar una grabación desde el botón de abajo y descargarla en tu dispositivo.</p><div class="controls"><button id="recordBtn" class="button button-outline" data-i18n="record">● Grabar mi voz</button><button id="stopRecordBtn" class="button button-outline" disabled data-i18n="stopRecording">Detener grabación</button></div><p id="recordMessage" class="hint"></p></div>
+    </section>
+    <footer><span>Vocal Coach V1.0</span><span data-i18n="footer">Herramienta de práctica; no sustituye a un profesor de canto o profesional de la voz.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
