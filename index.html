@@ -36,6 +36,11 @@
 
     <section id="panel-tuner" class="panel active">
       <div class="section-heading"><div><p class="eyebrow" data-i18n="liveAnalysis">ANÁLISIS EN VIVO</p><h2 data-i18n="tunerTitle">Afinador vocal</h2></div><span id="micState" class="status-pill">● <span data-i18n="micOff">Micrófono apagado</span></span></div>
+      <div class="card target-card">
+        <div class="target-copy"><p class="eyebrow" data-i18n="targetPractice">PRACTICA CON UNA NOTA OBJETIVO</p><h3 data-i18n="targetTitle">Escucha y repite</h3><p data-i18n="targetDescription">Elige una nota cómoda. Escúchala primero y después intenta imitarla sin forzar la voz.</p></div>
+        <div class="target-controls"><label for="targetNote" data-i18n="targetNoteLabel">Nota objetivo</label><select id="targetNote"><option value="48">Do 3 · C3</option><option value="50">Re 3 · D3</option><option value="52">Mi 3 · E3</option><option value="53">Fa 3 · F3</option><option value="55" selected>Sol 3 · G3</option><option value="57">La 3 · A3</option><option value="59">Si 3 · B3</option><option value="60">Do 4 · C4</option><option value="62">Re 4 · D4</option><option value="64">Mi 4 · E4</option></select><button id="playTarget" class="button button-outline" type="button">🔊 <span data-i18n="playTarget">Escuchar nota</span></button></div>
+        <div class="target-result"><div><span data-i18n="yourDistance">Tu distancia a la nota objetivo</span><strong id="targetDistance">— cents</strong></div><div id="coachFeedback" class="coach-feedback" aria-live="polite"><strong data-i18n="coachWaitingTitle">Primero escucha la nota</strong><span data-i18n="coachWaitingText">Activa el micrófono, escucha la referencia y canta esa misma altura.</span></div></div>
+      </div>
       <div class="tuner-card">
         <div class="note-wrap">
           <span id="noteName" class="note-name">—</span>
@@ -83,6 +88,7 @@
 
     <section id="panel-training" class="panel">
       <div class="section-heading"><div><p class="eyebrow" data-i18n="dailyPractice">PRÁCTICA GUIADA</p><h2 data-i18n="trainingTitle">Entrenamiento</h2></div></div>
+      <div class="card guided-start"><h3 data-i18n="guidedPlanTitle">Tu primera rutina guiada · 12 minutos</h3><p data-i18n="guidedPlanText">Sigue los ejercicios en orden. No necesitas cantar fuerte; busca comodidad y precisión.</p><button id="startRoutine" class="button button-primary" data-i18n="startRoutine">Comenzar rutina</button><div id="routineStatus" class="routine-status" aria-live="polite" data-i18n="routineReady">Rutina lista. Pulsa comenzar para ver el primer ejercicio.</div></div>
       <div class="card exercise-card">
         <div class="exercise-number">01</div><div><h3 data-i18n="exercise1">Respiración tranquila</h3><p data-i18n="exercise1desc">Inhala sin levantar los hombros y exhala suavemente con una “sss”. Repite 5 veces, sin aguantar el aire.</p><span class="duration">2–3 min</span></div>
       </div>
@@ -95,6 +101,7 @@
       <div class="card exercise-card">
         <div class="exercise-number">04</div><div><h3 data-i18n="exercise4">Escala de cinco notas</h3><p data-i18n="exercise4desc">Con una vocal “ma” o “nu”, practica cinco notas ascendentes y descendentes en una zona cómoda.</p><span class="duration">3–5 min</span></div>
       </div>
+      <div class="card step-card"><div class="step-top"><span class="eyebrow" data-i18n="currentExercise">EJERCICIO ACTUAL</span><strong id="stepCounter">0 / 4</strong></div><h3 id="stepTitle" data-i18n="stepPlaceholder">Aquí aparecerán las instrucciones de tu ejercicio</h3><p id="stepInstructions" data-i18n="stepPlaceholderText">Comienza la rutina para recibir indicaciones concretas.</p><div class="controls"><button id="previousStep" class="button button-outline" disabled data-i18n="previous">Anterior</button><button id="nextStep" class="button button-primary" disabled data-i18n="nextStep">Siguiente ejercicio</button></div></div>
       <div class="notice" data-i18n="safetyNotice">Detén el ejercicio si sientes dolor, ardor, mareo o ronquera. La práctica no debe producir esfuerzo vocal.</div>
     </section>
 
@@ -106,10 +113,10 @@
         <div class="stat-card"><span data-i18n="lastPractice">Última práctica</span><strong id="lastPractice">—</strong></div>
       </div>
       <div class="card"><h3 data-i18n="recentSessions">Sesiones recientes</h3><div id="historyList" class="history-list"><p class="muted" data-i18n="noSessions">Aún no hay sesiones guardadas.</p></div></div>
-      <div class="card cloud-card"><h3 data-i18n="cloudSetup">Conexión con la nube</h3><p data-i18n="cloudDescription">Conecta la URL de tu aplicación de Google Apps Script para sincronizar resultados en Google Sheets.</p><label for="apiUrl" data-i18n="appsScriptUrl">URL de Apps Script</label><input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/AKfycbzD6X51IEgLyawHxdNM--0W_9KPrdDB9MfHc1lkEi2WN6rdw0LnxPirWZ2Y1EXfScFT/exec"><div class="controls"><button id="saveConfig" class="button button-primary" data-i18n="saveConnect">Guardar y conectar</button><button id="testCloud" class="button button-outline" data-i18n="testConnection">Probar conexión</button></div><p id="cloudMessage" class="hint"></p></div>
+      <div class="card cloud-card"><h3 data-i18n="cloudSetup">Conexión con la nube</h3><p data-i18n="cloudDescription">Conecta la URL de tu aplicación de Google Apps Script para sincronizar resultados en Google Sheets.</p><label for="apiUrl" data-i18n="appsScriptUrl">URL de Apps Script</label><input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"><div class="controls"><button id="saveConfig" class="button button-primary" data-i18n="saveConnect">Guardar y conectar</button><button id="testCloud" class="button button-outline" data-i18n="testConnection">Probar conexión</button></div><p id="cloudMessage" class="hint"></p></div>
       <div class="card"><h3 data-i18n="recordingTitle">Grabaciones (opcional)</h3><p data-i18n="recordingDescription">Las grabaciones no se guardan automáticamente. Puedes iniciar una grabación desde el botón de abajo y descargarla en tu dispositivo.</p><div class="controls"><button id="recordBtn" class="button button-outline" data-i18n="record">● Grabar mi voz</button><button id="stopRecordBtn" class="button button-outline" disabled data-i18n="stopRecording">Detener grabación</button></div><p id="recordMessage" class="hint"></p></div>
     </section>
-    <footer><span>Vocal Coach V1.0</span><span data-i18n="footer">Herramienta de práctica; no sustituye a un profesor de canto o profesional de la voz.</span></footer>
+    <footer><span>Vocal Coach V1.1</span><span data-i18n="footer">Herramienta de práctica; no sustituye a un profesor de canto o profesional de la voz.</span></footer>
   </main>
   <script src="app.js"></script>
 </body>
